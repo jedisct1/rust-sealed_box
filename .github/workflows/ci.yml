@@ -8,15 +8,18 @@ on:
 
 env:
   CARGO_TERM_COLOR: always
+  CARGO_TARGET_WASM32_WASIP1_RUNNER: wasmtime
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v2
-      - name: Install test dependencies
-        run: |
-          cargo install cargo-wasi
+      - uses: actions/checkout@v7
+      - name: Install the WASI target
+        run: rustup target add wasm32-wasip1
+      - uses: bytecodealliance/actions/wasmtime/setup@v1
       - name: Build
-        run: cargo wasi build --verbose
+        run: cargo build --verbose
+      - name: Test
+        run: cargo test --verbose
